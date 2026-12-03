@@ -5,6 +5,7 @@ import { saveProduct } from "@/app/admin/actions";
 import { Button } from "@/components/ui/button";
 import { PdfField } from "@/components/admin/pdf-field";
 import { ImageUploader } from "@/components/admin/image-uploader";
+import { MarkdownField } from "@/components/admin/markdown-field";
 import { WholesalePricingFields } from "@/components/admin/wholesale-pricing-fields";
 import type { WholesaleTier } from "@/lib/wholesale";
 
@@ -52,7 +53,7 @@ export function ProductForm({
           </div>
           <div>
             <label className={label}>Full description</label>
-            <textarea name="description" rows={8} defaultValue={product?.description ?? ""} className={input} />
+            <MarkdownField name="description" defaultValue={product?.description ?? ""} rows={10} />
           </div>
           <div>
             <label className={label}>How to use</label>

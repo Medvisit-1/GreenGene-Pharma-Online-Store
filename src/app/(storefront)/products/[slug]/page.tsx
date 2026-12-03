@@ -11,6 +11,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { AddToCart } from "@/components/add-to-cart";
 import { ProductCard } from "@/components/product-card";
 import { MarketplaceLinks } from "@/components/marketplace-links";
+import { Markdown } from "@/components/markdown";
 import { Stars } from "@/components/stars";
 import { ReviewForm } from "@/components/review-form";
 import { getRatingMap } from "@/lib/reviews";
@@ -183,9 +184,9 @@ export default async function ProductPage({ params }: { params: Params }) {
           {product.description && (
             <div className="mt-8">
               <h2 className="mb-2 text-lg font-bold">Description</h2>
-              <p className="whitespace-pre-line leading-relaxed text-foreground/80">
+              <Markdown className="leading-relaxed text-foreground/80">
                 {product.description}
-              </p>
+              </Markdown>
             </div>
           )}
 
