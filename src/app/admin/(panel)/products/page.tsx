@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Plus, Pencil, Layers, Wand2 } from "lucide-react";
+import { Plus, Pencil, Layers, Wand2, Eye, EyeOff } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { formatPrice, parseImages } from "@/lib/utils";
-import { deleteProduct, splitProductDescriptions } from "@/app/admin/actions";
+import { deleteProduct, setProductVisibility, splitProductDescriptions } from "@/app/admin/actions";
 import { splitDescription } from "@/lib/product-info";
 import { Button } from "@/components/ui/button";
 import { ConfirmSubmit } from "@/components/admin/confirm-submit";
@@ -96,7 +96,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1">
                       <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.active ? "bg-brand-100 text-brand-700" : "bg-gray-200 text-gray-600"}`}>
-                        {p.active ? "Active" : "Hidden"}
+                        {p.active ? "Visible in store" : "Hidden from store"}
                       </span>
                       {p.featured && (
                         <span className="rounded-full bg-accent/30 px-2 py-0.5 text-xs font-semibold text-brand-800">Featured</span>
@@ -105,6 +105,18 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-2">
+                      <form action={setProductVisibility}>
+                        <input type="hidden" name="id" value={p.id} />
+                        <input type="hidden" name="visible" value={p.active ? "0" : "1"} />
+                        <button
+                          type="submit"
+                          title={p.active ? "Hide this product from customers" : "Show this product to customers"}
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand-700 hover:bg-brand-100"
+                        >
+                          {p.active ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                          {p.active ? "Hide" : "Show"}
+                        </button>
+                      </form>
                       <Link href={`/admin/products/${p.id}`} className="rounded-lg p-2 hover:bg-brand-100" aria-label="Edit">
                         <Pencil className="h-4 w-4 text-brand-700" />
                       </Link>

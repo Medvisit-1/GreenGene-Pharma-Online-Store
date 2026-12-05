@@ -134,6 +134,17 @@ export async function splitProductDescriptions() {
   redirect(`/admin/products?split=${changed}`);
 }
 
+/** Show or hide a product on the live store (the "active" flag) without opening the editor. */
+export async function setProductVisibility(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const visible = formData.get("visible") === "1";
+  if (!id) return;
+  await prisma.product.update({ where: { id }, data: { active: visible } });
+  revalidatePath("/admin/products");
+  revalidatePath("/", "layout");
+}
+
 export async function deleteProduct(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id"));
