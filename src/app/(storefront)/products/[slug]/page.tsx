@@ -15,6 +15,7 @@ import { Markdown } from "@/components/markdown";
 import { Stars } from "@/components/stars";
 import { ReviewForm } from "@/components/review-form";
 import { getRatingMap } from "@/lib/reviews";
+import { topTakealotReviews } from "@/lib/takealot-reviews";
 import { getSettings } from "@/lib/settings";
 import { getCurrentCustomer } from "@/lib/customer-auth";
 import { WishlistButton } from "@/components/wishlist-button";
@@ -62,6 +63,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     take: 4,
   });
 
+  const takealotReviews = await topTakealotReviews(product.id);
   const relatedRatings = await getRatingMap(related.map((p) => p.id));
   const relatedWithRatings = related.map((p) => ({
     ...p,
@@ -311,6 +313,29 @@ export default async function ProductPage({ params }: { params: Params }) {
           <ReviewForm productId={product.id} />
         </div>
       </section>
+
+      {takealotReviews.length > 0 && (
+        <section id="takealot-reviews" className="mt-12 scroll-mt-24">
+          <h2 className="text-2xl font-semibold tracking-tight">Reviews from Takealot</h2>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Written by customers who bought this product on Takealot. Names are not shown.
+          </p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {takealotReviews.map((r) => (
+              <figure key={r.id} className="rounded-2xl border border-border bg-surface p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <Stars rating={r.rating} />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                    <BadgeCheck className="h-3.5 w-3.5" /> Verified on Takealot
+                  </span>
+                </div>
+                <blockquote className="mt-3 whitespace-pre-line text-sm text-foreground/80">{r.body}</blockquote>
+                {r.reviewedOn && <figcaption className="mt-3 text-xs text-muted-foreground">{r.reviewedOn.slice(3)}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-16">

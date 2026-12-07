@@ -663,3 +663,52 @@ export async function saveProductNote(formData: FormData) {
   revalidatePath(`/admin/products/${product.id}`);
   redirect(`/admin/products/${product.id}?noteSaved=1`);
 }
+
+/* ---------------- Takealot reviews ---------------- */
+
+export async function importTakealotReviews() {
+  await requireAdmin();
+  const { importTakealotSeed } = await import("@/lib/takealot-reviews");
+  const r = await importTakealotSeed();
+  revalidatePath("/admin/takealot-reviews");
+  const q = new URLSearchParams({ added: String(r.added), shown: String(r.shown), held: String(r.held), missing: r.missing.join(",") });
+  redirect(`/admin/takealot-reviews?${q}`);
+}
+
+export async function setTakealotReviewVisibility(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const visible = formData.get("visible") === "1";
+  // A review flagged for health wording is only shown after the admin ticks that they checked it
+  const confirmed = formData.get("confirmed") === "1";
+  const row = id ? await prisma.takealotReview.findUnique({ where: { id }, select: { flagged: true } }) : null;
+  if (!row) return;
+  if (visible && row.flagged && !confirmed) return;
+  await prisma.takealotReview.update({ where: { id }, data: { visible } });
+  revalidatePath("/admin/takealot-reviews");
+  revalidatePath("/products/[slug]", "page");
+}
+
+export async function addTakealotReview(formData: FormData) {
+  await requireAdmin();
+  const { looksLikeHealthClaim } = await import("@/lib/takealot-reviews");
+  const productId = String(formData.get("productId") ?? "");
+  const body = String(formData.get("body") ?? "").trim().slice(0, 2000);
+  const rating = Math.min(5, Math.max(1, parseInt(String(formData.get("rating") ?? "5"), 10) || 5));
+  const reviewedOn = String(formData.get("reviewedOn") ?? "").trim().slice(0, 40) || null;
+  if (!productId || !body) redirect("/admin/takealot-reviews?error=1");
+  const flagged = looksLikeHealthClaim(body);
+  await prisma.takealotReview.create({ data: { productId, body, rating, reviewedOn, flagged, visible: !flagged } });
+  revalidatePath("/admin/takealot-reviews");
+  revalidatePath("/products/[slug]", "page");
+  redirect(`/admin/takealot-reviews?manual=${flagged ? "held" : "shown"}`);
+}
+
+export async function deleteTakealotReview(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  await prisma.takealotReview.delete({ where: { id } });
+  revalidatePath("/admin/takealot-reviews");
+  revalidatePath("/products/[slug]", "page");
+}

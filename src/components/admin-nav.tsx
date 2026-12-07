@@ -50,6 +50,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     items: [
       { href: "/admin/products", label: "Products", icon: Package },
       { href: "/admin/reviews", label: "Reviews", icon: Star, badge: "reviews" },
+      { href: "/admin/takealot-reviews", label: "Takealot reviews", icon: Star },
       { href: "/admin/faqs", label: "FAQs", icon: CircleHelp },
     ],
   },
