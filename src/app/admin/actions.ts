@@ -712,3 +712,12 @@ export async function deleteTakealotReview(formData: FormData) {
   revalidatePath("/admin/takealot-reviews");
   revalidatePath("/products/[slug]", "page");
 }
+
+/** Show every 5-star Takealot review (including ones held for health wording). The admin confirms first. */
+export async function showTopRatedTakealotReviews() {
+  await requireAdmin();
+  const r = await prisma.takealotReview.updateMany({ where: { rating: 5, visible: false }, data: { visible: true } });
+  revalidatePath("/admin/takealot-reviews");
+  revalidatePath("/products/[slug]", "page");
+  redirect(`/admin/takealot-reviews?topshown=${r.count}`);
+}

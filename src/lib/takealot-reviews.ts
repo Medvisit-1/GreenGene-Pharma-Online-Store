@@ -56,7 +56,7 @@ export async function importTakealotSeed(): Promise<{ added: number; shown: numb
 }
 
 /** Top-rated visible Takealot reviews for a product page. */
-export async function topTakealotReviews(productId: string, limit = 6) {
+export async function topTakealotReviews(productId: string, limit = 8) {
   try {
     return await prisma.takealotReview.findMany({
       where: { productId, visible: true },

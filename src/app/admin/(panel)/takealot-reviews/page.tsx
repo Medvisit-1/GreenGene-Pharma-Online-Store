@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmSubmit } from "@/components/admin/confirm-submit";
 import {
   importTakealotReviews,
+  showTopRatedTakealotReviews,
   setTakealotReviewVisibility,
   addTakealotReview,
   deleteTakealotReview,
@@ -13,7 +14,7 @@ import {
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Takealot reviews" };
 
-type SP = { added?: string; shown?: string; held?: string; missing?: string; manual?: string; error?: string };
+type SP = { added?: string; shown?: string; held?: string; missing?: string; manual?: string; error?: string; topshown?: string };
 
 export default async function AdminTakealotReviews({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -32,6 +33,15 @@ export default async function AdminTakealotReviews({ searchParams }: { searchPar
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Takealot reviews</h1>
+        <div className="flex flex-wrap gap-2">
+        <form action={showTopRatedTakealotReviews}>
+          <ConfirmSubmit
+            message="Show ALL 5-star Takealot reviews on the store? Many of them talk about symptoms and results (menopause, hot flushes, acne, weight loss). These can count as health claims on your own website. You are choosing to publish them. You can still hide any one later."
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-brand-600 px-5 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+          >
+            <Eye className="h-4 w-4" /> Show all 5-star reviews
+          </ConfirmSubmit>
+        </form>
         <form action={importTakealotReviews}>
           <ConfirmSubmit
             message="Load the Takealot reviews we collected for Estrogene and EstroLean? Ones already loaded are skipped."
@@ -40,7 +50,14 @@ export default async function AdminTakealotReviews({ searchParams }: { searchPar
             <Download className="h-4 w-4" /> Load Takealot reviews
           </ConfirmSubmit>
         </form>
+        </div>
       </div>
+
+      {sp.topshown !== undefined && (
+        <p role="status" className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800">
+          Now showing {sp.topshown} more 5-star review{sp.topshown === "1" ? "" : "s"}. Each product page shows its 8 best (most helpful first).
+        </p>
+      )}
 
       {sp.added !== undefined && (
         <p role="status" className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800">
