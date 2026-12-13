@@ -8,6 +8,8 @@ import { directions, firstImage, greeting, lastPaidOrder, nextRefill, productTit
 import { formatPrice, reorderHref } from "@/lib/utils";
 import { getRatingMap } from "@/lib/reviews";
 import { parseNewReleaseCards } from "@/lib/new-release";
+import { parseNewRangeItems } from "@/lib/new-range";
+import { MeetRangeScroller } from "@/components/meet-range-scroller";
 import { ProductImg } from "@/components/night/pic";
 import { WishlistButton } from "@/components/wishlist-button";
 import { ComboDrift, Greeting, HeroMotion, Quiz, Routine, ScrollAmbient, ScrollReveal, type QuizData, type QuizProduct } from "@/components/gh/client";
@@ -105,6 +107,17 @@ export default async function HomePage() {
   const refill = order ? nextRefill(order, defaultDays) : null;
   const newCards = s.newReleaseEnabled === "1" ? parseNewReleaseCards(s.newReleaseCards).slice(0, 3) : [];
 
+  /* "Meet our new range" carousel — curated products with a display-only promo badge */
+  const rangeItems =
+    s.newRangeEnabled === "1"
+      ? (parseNewRangeItems(s.newRangeItems)
+          .map((it) => {
+            const p = products.find((pp) => pp.id === it.productId && pp.active);
+            return p ? { p, promo: it.promo, was: it.was } : null;
+          })
+          .filter(Boolean) as { p: Product; promo: number; was: number }[])
+      : [];
+
   // The hero background (a CSS image the browser finds late) is the largest paint on phones:
   // fetch the one that matches the visitor's colour scheme straight away.
   preload("/hero/hero-forest-dark.svg", { as: "image", media: "(prefers-color-scheme: dark)", fetchPriority: "high" });
@@ -183,6 +196,32 @@ export default async function HomePage() {
         <Amb kind="glow a1" dy={140} dx={60} />
         <div className="wrap"><Quiz data={quiz} /></div>
       </section>
+
+      {/* 2b. MEET OUR NEW RANGE */}
+      {rangeItems.length > 0 && (
+        <MeetRangeScroller heading={s.newRangeHeading || "Meet our new range"}>
+          {rangeItems.map(({ p, promo, was }) => {
+            const t = productTitle(p.name), img = firstImage(p), out = p.stock <= 0;
+            return (
+              <article key={p.id} data-card className={`card range-card${out ? " soldout" : ""}`}>
+                <Link className="card-img" href={href(p)}>
+                  <span className="pills"><span className="pill promo">New</span>{out && <span className="pill out">Sold out</span>}</span>
+                  {img && <ProductImg src={img} alt={t.name} sizes="(max-width: 640px) 70vw, 280px" />}
+                </Link>
+                <div className="card-body">
+                  <h3><Link href={href(p)}>{t.name}</Link></h3>
+                  {(p.shortDescription || t.tagline) && <p className="sub">{p.shortDescription || t.tagline}</p>}
+                  <p className="promo-tag">
+                    <span className="pt-label">Promotional price</span>
+                    <b>{formatPrice(promo)}</b>
+                    {was > promo && <s>{formatPrice(was)}</s>}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </MeetRangeScroller>
+      )}
 
       {/* 3. BEST SELLERS */}
       {s.homeShowPopular !== "0" && grid.length > 0 && (

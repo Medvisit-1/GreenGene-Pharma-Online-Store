@@ -52,6 +52,11 @@ export type SiteSettings = {
   newReleaseHeading: string;
   newReleaseCards: string; // JSON array of { image, title, text, buttonLabel, buttonLink }
 
+  // ---- "Meet our new range" swipeable product carousel (above best sellers) ----
+  newRangeEnabled: string; // "1" | "0"
+  newRangeHeading: string;
+  newRangeItems: string; // JSON array of { productId, promo, was } (promo/was in cents; display-only)
+
   // ---- Appearance: storefront colour theme ----
   themePreset: string; // a THEME_PRESETS id, or "custom"
   themeCustom: string; // JSON ThemeColors when themePreset is "custom"
@@ -164,6 +169,10 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   newReleaseEnabled: "0",
   newReleaseHeading: "New Release",
   newReleaseCards: "[]",
+
+  newRangeEnabled: "0",
+  newRangeHeading: "Meet our new range",
+  newRangeItems: "[]",
 
   marqueeEnabled: "0",
   marqueeText: "🎉 Free shipping on orders over R1000 · Use code WELCOME10 for 10% off your first order",

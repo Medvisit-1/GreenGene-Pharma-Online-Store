@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { SingleImageField } from "@/components/admin/single-image";
 import { NewReleaseEditor } from "@/components/admin/new-release-editor";
 import { parseNewReleaseCards } from "@/lib/new-release";
+import { NewRangeEditor } from "@/components/admin/new-range-editor";
+import { parseNewRangeItems } from "@/lib/new-range";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Homepage" };
@@ -53,7 +55,7 @@ export default async function AdminFrontShop({
   const { saved } = await searchParams;
   const [s, products] = await Promise.all([
     getSettings(),
-    prisma.product.findMany({ where: { active: true }, select: { name: true, slug: true }, orderBy: { name: "asc" } }),
+    prisma.product.findMany({ where: { active: true }, select: { id: true, name: true, slug: true, price: true, compareAtPrice: true }, orderBy: { name: "asc" } }),
   ]);
   const linkOptions = [
     { label: "All products", value: "/products" },
@@ -62,6 +64,7 @@ export default async function AdminFrontShop({
     ...products.map((p) => ({ label: p.name, value: `/products/${p.slug}` })),
   ];
   const newReleaseCards = parseNewReleaseCards(s.newReleaseCards);
+  const newRangeItems = parseNewRangeItems(s.newRangeItems);
   const on = (v: string) => v !== "0";
 
   return (
@@ -141,7 +144,20 @@ export default async function AdminFrontShop({
           </div>
         </Step>
 
-        <Step n={5} title="New Release cards" note="A swipeable row of picture cards at the bottom of the homepage. To change a picture: remove it on the card, then upload a new one.">
+        <Step n={5} title="Meet our new range" note="A swipeable row of products shown just above “Popular right now”. Pick products from your shop; each card shows the front image, name, one-line description and a promotional-price badge. Tapping a card opens that product.">
+          <Toggle name="newRangeEnabled" on={s.newRangeEnabled === "1"}>Show on the homepage</Toggle>
+          <div className="my-4">
+            <label className={label}>Section heading</label>
+            <input name="newRangeHeading" defaultValue={s.newRangeHeading} maxLength={60} className={input} />
+          </div>
+          <label className={label}>Products &amp; promotional prices</label>
+          <p className="mb-3 text-xs text-muted-foreground">
+            The badge is for this homepage display only — it does not change the product&apos;s real price at checkout. Prices pre-fill from the product; adjust as needed.
+          </p>
+          <NewRangeEditor name="newRangeItems" initial={newRangeItems} products={products} />
+        </Step>
+
+        <Step n={6} title="New Release cards" note="A swipeable row of picture cards at the bottom of the homepage. To change a picture: remove it on the card, then upload a new one.">
           <Toggle name="newReleaseEnabled" on={s.newReleaseEnabled === "1"}>Show on the homepage</Toggle>
           <div className="my-4">
             <label className={label}>Section heading</label>

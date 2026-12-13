@@ -8,6 +8,7 @@ import { updateSettings, getSettings } from "@/lib/settings";
 import { importantNote } from "@/lib/label-statements";
 import { saveProductNoteOverride, clearProductNoteOverride } from "@/lib/product-notes";
 import { parseNewReleaseCards } from "@/lib/new-release";
+import { parseNewRangeItems } from "@/lib/new-range";
 import { THEME_PRESETS, resolveAdminTheme, resolveTheme } from "@/lib/themes";
 import { GATEWAYS, saveGatewayStates } from "@/lib/payments";
 import {
@@ -355,6 +356,9 @@ export async function saveFrontShop(formData: FormData) {
     newReleaseEnabled: on("newReleaseEnabled"),
     newReleaseHeading: g("newReleaseHeading"),
     newReleaseCards: JSON.stringify(parseNewReleaseCards(g("newReleaseCards"))),
+    newRangeEnabled: on("newRangeEnabled"),
+    newRangeHeading: g("newRangeHeading").slice(0, 60),
+    newRangeItems: JSON.stringify(parseNewRangeItems(g("newRangeItems"))),
     marqueeEnabled: on("marqueeEnabled"),
     marqueeText: g("marqueeText"),
     marqueeSpeed: String(parseInt(g("marqueeSpeed"), 10) || 30),
