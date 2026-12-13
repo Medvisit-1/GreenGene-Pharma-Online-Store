@@ -201,15 +201,15 @@ export default async function HomePage() {
       {rangeItems.length > 0 && (
         <MeetRangeScroller heading={s.newRangeHeading || "Meet our new range"}>
           {rangeItems.map(({ p, promo, was }) => {
-            const t = productTitle(p.name), img = firstImage(p), out = p.stock <= 0;
+            const t = productTitle(p.name), img = firstImage(p);
             return (
-              <article key={p.id} data-card className={`card range-card${out ? " soldout" : ""}`}>
+              <article key={p.id} data-card className="card range-card">
                 <Link className="card-img" href={href(p)}>
-                  <span className="pills"><span className="pill promo">New</span>{out && <span className="pill out">Sold out</span>}</span>
-                  {img && <ProductImg src={img} alt={t.name} sizes="(max-width: 640px) 70vw, 280px" />}
+                  <span className="pills"><span className="pill promo">New</span></span>
+                  {img && <ProductImg src={img} alt={p.name} sizes="(max-width: 640px) 70vw, 280px" />}
                 </Link>
                 <div className="card-body">
-                  <h3><Link href={href(p)}>{t.name}</Link></h3>
+                  <h3><Link href={href(p)}>{p.name}</Link></h3>
                   {(p.shortDescription || t.tagline) && <p className="sub">{p.shortDescription || t.tagline}</p>}
                   <p className="promo-tag">
                     <span className="pt-label">Promotional price</span>
