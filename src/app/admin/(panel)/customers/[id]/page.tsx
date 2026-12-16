@@ -83,6 +83,7 @@ export default async function AdminCustomer({ params }: { params: Promise<{ id: 
           {orders.length === 0 ? (
             <p className="px-5 py-6 text-sm text-muted-foreground">No orders yet.</p>
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <tbody className="divide-y divide-border">
                 {orders.map((o) => (
@@ -101,6 +102,7 @@ export default async function AdminCustomer({ params }: { params: Promise<{ id: 
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
       </div>

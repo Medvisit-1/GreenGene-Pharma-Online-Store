@@ -112,3 +112,6 @@
 .gg-petal > svg { display: block; animation: gg-flutter var(--fl) ease-in-out infinite alternate; }
 @keyframes gg-fall { to { transform: translate(var(--drift), calc(var(--h) + 80px)) rotate(var(--rot)); } }
 @keyframes gg-flutter { from { transform: rotateX(0) rotate(-20deg); } to { transform: rotateX(60deg) rotate(25deg); } }
+
+/* Hero panel (e.g. Insights "Patterns we spotted"): primary colour gradient in the plain admin theme */
+.gg-hero-panel { background: radial-gradient(120% 100% at 85% 0%, var(--g-plum-hi) 0%, var(--g-plum) 55%, var(--g-plum-lo) 100%); }

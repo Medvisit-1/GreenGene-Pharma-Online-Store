@@ -80,7 +80,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
       </div>
 
       {/* Patterns */}
-      <section className="relative overflow-hidden rounded-[28px] p-6 text-[color:var(--g-on-primary)]" style={{ background: "radial-gradient(120% 100% at 85% 0%, var(--g-plum-hi) 0%, var(--g-plum) 55%, var(--g-plum-lo) 100%)" }}>
+      <section className="gg-hero-panel relative overflow-hidden rounded-[28px] p-6 text-[color:var(--g-on-primary)]">
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.22em] text-[color:var(--g-gold)]">
           <Lightbulb className="h-4 w-4" /> Patterns we spotted
         </p>

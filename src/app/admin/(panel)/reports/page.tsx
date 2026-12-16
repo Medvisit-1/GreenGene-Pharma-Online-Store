@@ -71,6 +71,7 @@ export default async function SalesReport({ searchParams }: { searchParams: Prom
         {r.bestSellers.length === 0 ? (
           <p className="px-5 py-8 text-center text-sm text-muted-foreground">No sales in this period.</p>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-brand-50 text-left text-xs uppercase tracking-wide text-brand-800">
               <tr>
@@ -94,6 +95,7 @@ export default async function SalesReport({ searchParams }: { searchParams: Prom
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
 
@@ -103,6 +105,7 @@ export default async function SalesReport({ searchParams }: { searchParams: Prom
           {r.topCustomers.length === 0 ? (
             <p className="px-5 py-6 text-sm text-muted-foreground">No sales in this period.</p>
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <tbody className="divide-y divide-border">
                 {r.topCustomers.map((c) => (
@@ -120,6 +123,7 @@ export default async function SalesReport({ searchParams }: { searchParams: Prom
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
 
@@ -129,6 +133,7 @@ export default async function SalesReport({ searchParams }: { searchParams: Prom
             {r.methods.length === 0 ? (
               <p className="px-5 py-6 text-sm text-muted-foreground">No sales in this period.</p>
             ) : (
+              <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <tbody className="divide-y divide-border">
                   {r.methods.map((m) => (
@@ -140,6 +145,7 @@ export default async function SalesReport({ searchParams }: { searchParams: Prom
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </section>
           <section className="overflow-hidden rounded-2xl border border-border bg-surface">
@@ -147,6 +153,7 @@ export default async function SalesReport({ searchParams }: { searchParams: Prom
             {r.codes.length === 0 ? (
               <p className="px-5 py-6 text-sm text-muted-foreground">No codes used in this period.</p>
             ) : (
+              <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <tbody className="divide-y divide-border">
                   {r.codes.map((c) => (
@@ -158,6 +165,7 @@ export default async function SalesReport({ searchParams }: { searchParams: Prom
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </section>
         </div>

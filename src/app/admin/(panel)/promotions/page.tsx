@@ -22,7 +22,7 @@ export default async function AdminPromotions() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         {/* List */}
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
           <table className="w-full text-sm">
             <thead className="bg-brand-50 text-left text-xs uppercase tracking-wide text-brand-800">
               <tr>

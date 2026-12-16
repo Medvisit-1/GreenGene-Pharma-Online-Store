@@ -55,7 +55,7 @@ export default async function InvoicesPage({
           No invoices yet. Click <strong>New invoice</strong> to create your first one.
         </p>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
           <table className="w-full text-sm">
             <thead className="bg-brand-50 text-left text-xs uppercase tracking-wide text-brand-800">
               <tr>

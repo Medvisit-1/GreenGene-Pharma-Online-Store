@@ -54,7 +54,7 @@ export default async function AdminNewsletter({ searchParams }: { searchParams: 
         <NewsletterComposer subscribers={subscribers.length} defaultTestEmail={settings.contactEmail} />
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-border bg-surface">
+      <section className="overflow-x-auto rounded-2xl border border-border bg-surface">
         <h2 className="border-b border-border px-5 py-4 font-bold">Sent newsletters</h2>
         <table className="w-full text-sm">
           <thead className="bg-brand-50 text-left text-xs uppercase tracking-wide text-brand-800">

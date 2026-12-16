@@ -195,3 +195,13 @@ html:not([data-mode="light"]) .gg-admin.gx-admin :is(.bg-emerald-50, .bg-emerald
 .gg-admin.gx-admin .gg-quick svg { color: var(--gx-acc-text); }
 .gg-admin.gx-admin .gg-section-tag { color: var(--gx-acc-text); }
 .gg-admin.gx-admin .gg-petal { opacity: .35; }
+
+/* In the Evergreen look --g-plum is the (near-white) ink colour, so the old plum gradient put a white glare under
+   white text. Keep the panel dark in both modes with only a faint lime glow in the corner, behind the content. */
+.gg-admin.gx-admin .gg-hero-panel {
+  background: radial-gradient(70% 90% at 90% 0%, rgba(var(--gx-acc-rgb), .12), transparent 70%), var(--gx-card);
+  border: 1px solid var(--gx-line);
+  color: var(--gx-ink);
+}
+.gg-admin.gx-admin .gg-hero-panel li { background: var(--gx-glass2); border: 1px solid var(--gx-line); }
+.gg-admin.gx-admin .gg-hero-panel li p:first-child { color: var(--gx-ink); }
