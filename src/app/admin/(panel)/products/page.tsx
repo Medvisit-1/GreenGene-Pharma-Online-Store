@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, Pencil, Layers, Wand2, Eye, EyeOff } from "lucide-react";
+import { Plus, Layers, Wand2, Eye, EyeOff } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { formatPrice, parseImages } from "@/lib/utils";
 import { deleteProduct, setProductVisibility, splitProductDescriptions } from "@/app/admin/actions";
@@ -25,14 +25,16 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">Products ({products.length})</h1>
-        <div className="flex gap-2">
-          <Link href="/admin/products/new?combo=1">
-            <Button variant="outline"><Layers className="h-4 w-4" /> Create combo</Button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold tracking-tight">
+          Products <span className="whitespace-nowrap text-muted-foreground">({products.length})</span>
+        </h1>
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+          <Link href="/admin/products/new?combo=1" className="min-w-0">
+            <Button variant="outline" className="h-11 w-full whitespace-nowrap sm:h-10"><Layers className="h-4 w-4" /> Create combo</Button>
           </Link>
-          <Link href="/admin/products/new">
-            <Button><Plus className="h-4 w-4" /> Add product</Button>
+          <Link href="/admin/products/new" className="min-w-0">
+            <Button className="h-11 w-full whitespace-nowrap sm:h-10"><Plus className="h-4 w-4" /> Add product</Button>
           </Link>
         </div>
       </div>
@@ -60,72 +62,92 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-surface">
-        <table className="w-full text-sm">
+      {/* Phones: stacked cards. The product name link covers the whole card; action buttons sit above it. */}
+      <ul className="space-y-3 md:hidden">
+        {products.map((p) => {
+          const img = parseImages(p.images)[0];
+          return (
+            <li key={p.id} className="relative flex gap-3 rounded-2xl border border-border bg-surface p-3 transition-colors focus-within:ring-2 focus-within:ring-brand-500 hover:bg-brand-50/40">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
+                {img && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={img} alt="" className="h-full w-full object-contain" />
+                )}
+              </div>
+              <div className="min-w-0 flex-1">
+                <Link
+                  href={`/admin/products/${p.id}`}
+                  className="line-clamp-2 break-words font-semibold leading-snug text-brand-800 underline-offset-2 outline-none after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:underline"
+                >
+                  {p.name}
+                </Link>
+                <p className="mt-0.5 truncate text-xs text-muted-foreground">{p.category?.name ?? "No category"}</p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span className="font-semibold">{formatPrice(p.price)}</span>
+                  <span className={`text-xs ${p.stock === 0 ? "font-semibold text-red-600" : "text-muted-foreground"}`}>Stock {p.stock}</span>
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <StatusBadges active={p.active} featured={p.featured} />
+                </div>
+                <div className="relative z-10 mt-2 flex items-center gap-2">
+                  <VisibilityForm id={p.id} active={p.active} />
+                  <DeleteForm id={p.id} name={p.name} />
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      {/* Tablet and laptop: tidy table, no sideways scrolling */}
+      <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface md:block">
+        <table className="w-full table-fixed text-sm">
           <thead className="bg-brand-50 text-left text-xs uppercase tracking-wide text-brand-800">
             <tr>
               <th className="px-4 py-3">Product</th>
-              <th className="px-4 py-3">Category</th>
-              <th className="px-4 py-3">Price</th>
-              <th className="px-4 py-3">Stock</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3 text-right">Actions</th>
+              <th className="hidden w-32 px-3 py-3 lg:table-cell">Category</th>
+              <th className="w-24 px-3 py-3">Price</th>
+              <th className="w-16 px-3 py-3">Stock</th>
+              <th className="w-36 px-3 py-3">Status</th>
+              <th className="w-44 px-3 py-3 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {products.map((p) => {
               const img = parseImages(p.images)[0];
               return (
-                <tr key={p.id} className="hover:bg-brand-50/40">
+                <tr key={p.id} className="relative hover:bg-brand-50/40 focus-within:bg-brand-50/40">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-white">
+                      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white">
                         {img && (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={img} alt="" className="h-full w-full object-contain" />
                         )}
                       </div>
-                      <span className="line-clamp-1 max-w-xs font-medium">{p.name}</span>
+                      <div className="min-w-0">
+                        <Link
+                          href={`/admin/products/${p.id}`}
+                          className="line-clamp-2 break-words font-medium text-brand-800 underline-offset-2 outline-none after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:underline"
+                        >
+                          {p.name}
+                        </Link>
+                        <span className="block truncate text-xs text-muted-foreground lg:hidden">{p.category?.name ?? ""}</span>
+                      </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-muted-foreground">{p.category?.name ?? "—"}</td>
-                  <td className="px-4 py-3 font-medium">{formatPrice(p.price)}</td>
-                  <td className="px-4 py-3">
+                  <td className="hidden px-3 py-3 text-muted-foreground lg:table-cell"><span className="line-clamp-2">{p.category?.name ?? "—"}</span></td>
+                  <td className="px-3 py-3 font-medium">{formatPrice(p.price)}</td>
+                  <td className="px-3 py-3">
                     <span className={p.stock === 0 ? "text-red-600" : ""}>{p.stock}</span>
                   </td>
-                  <td className="px-4 py-3">
-                    <div className="flex flex-wrap gap-1">
-                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.active ? "bg-brand-100 text-brand-700" : "bg-gray-200 text-gray-600"}`}>
-                        {p.active ? "Visible in store" : "Hidden from store"}
-                      </span>
-                      {p.featured && (
-                        <span className="rounded-full bg-accent/30 px-2 py-0.5 text-xs font-semibold text-brand-800">Featured</span>
-                      )}
-                    </div>
+                  <td className="px-3 py-3">
+                    <div className="flex flex-wrap gap-1"><StatusBadges active={p.active} featured={p.featured} /></div>
                   </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center justify-end gap-2">
-                      <form action={setProductVisibility}>
-                        <input type="hidden" name="id" value={p.id} />
-                        <input type="hidden" name="visible" value={p.active ? "0" : "1"} />
-                        <button
-                          type="submit"
-                          title={p.active ? "Hide this product from customers" : "Show this product to customers"}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand-700 hover:bg-brand-100"
-                        >
-                          {p.active ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                          {p.active ? "Hide" : "Show"}
-                        </button>
-                      </form>
-                      <Link href={`/admin/products/${p.id}`} className="rounded-lg p-2 hover:bg-brand-100" aria-label="Edit">
-                        <Pencil className="h-4 w-4 text-brand-700" />
-                      </Link>
-                      <form action={deleteProduct}>
-                        <input type="hidden" name="id" value={p.id} />
-                        <ConfirmSubmit message={`Delete "${p.name}"? This cannot be undone.`} className="rounded-lg px-2 py-1 text-xs font-medium text-red-600 hover:bg-red-50">
-                          Delete
-                        </ConfirmSubmit>
-                      </form>
+                  <td className="px-3 py-3">
+                    <div className="relative z-10 flex items-center justify-end gap-1">
+                      <VisibilityForm id={p.id} active={p.active} />
+                      <DeleteForm id={p.id} name={p.name} />
                     </div>
                   </td>
                 </tr>
@@ -135,5 +157,47 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
         </table>
       </div>
     </div>
+  );
+}
+
+function StatusBadges({ active, featured }: { active: boolean; featured: boolean }) {
+  return (
+    <>
+      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${active ? "bg-brand-100 text-brand-700" : "bg-gray-200 text-gray-600"}`}>
+        {active ? "Visible in store" : "Hidden from store"}
+      </span>
+      {featured && <span className="rounded-full bg-accent/30 px-2 py-0.5 text-xs font-semibold text-brand-800">Featured</span>}
+    </>
+  );
+}
+
+function VisibilityForm({ id, active }: { id: string; active: boolean }) {
+  return (
+    <form action={setProductVisibility}>
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="visible" value={active ? "0" : "1"} />
+      <button
+        type="submit"
+        title={active ? "Hide this product from customers" : "Show this product to customers"}
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-brand-700 outline-none ring-1 ring-brand-200 hover:bg-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 md:ring-0"
+      >
+        {active ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        {active ? "Hide" : "Show"}
+      </button>
+    </form>
+  );
+}
+
+function DeleteForm({ id, name }: { id: string; name: string }) {
+  return (
+    <form action={deleteProduct}>
+      <input type="hidden" name="id" value={id} />
+      <ConfirmSubmit
+        message={`Delete "${name}"? This cannot be undone.`}
+        className="inline-flex min-h-11 items-center rounded-lg px-3 text-xs font-medium text-red-600 hover:bg-red-50"
+      >
+        Delete
+      </ConfirmSubmit>
+    </form>
   );
 }

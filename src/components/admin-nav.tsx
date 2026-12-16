@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -77,6 +78,15 @@ export type NavCounts = { reviews: number; voice: number; fulfil: number };
 
 export function AdminNav({ counts, compact = false }: { counts: NavCounts; compact?: boolean }) {
   const pathname = usePathname();
+  const stripRef = useRef<HTMLElement>(null);
+
+  // On the phone strip, keep the active tab in view
+  useEffect(() => {
+    if (!compact) return;
+    const strip = stripRef.current;
+    const on = strip?.querySelector<HTMLElement>("a.on");
+    if (strip && on) strip.scrollTo({ left: on.offsetLeft - strip.clientWidth / 2 + on.offsetWidth / 2, behavior: "auto" });
+  }, [pathname, compact]);
 
   const link = (l: Item) => {
     const active = l.exact ? pathname === l.href : pathname.startsWith(l.href);
@@ -91,7 +101,7 @@ export function AdminNav({ counts, compact = false }: { counts: NavCounts; compa
   };
 
   if (compact) {
-    return <nav className="gg-side-nav" aria-label="Admin">{GROUPS.flatMap((g) => g.items).map(link)}</nav>;
+    return <nav ref={stripRef} className="gg-side-nav" aria-label="Admin">{GROUPS.flatMap((g) => g.items).map(link)}</nav>;
   }
 
   return (

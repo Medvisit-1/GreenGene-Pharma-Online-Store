@@ -63,7 +63,7 @@ export default async function AdminLayout({
         <Sprig kind="plum" style={{ right: -40, bottom: -40, width: 150, transform: "rotate(-14deg)" }} />
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 max-w-full flex-1 flex-col">
         {/* Mobile top bar */}
         <header className="gg-admin-top md:hidden print:hidden">
           <div className="flex items-center justify-between gap-4 px-4 py-3">
@@ -82,7 +82,7 @@ export default async function AdminLayout({
           <AdminNav counts={counts} compact />
         </header>
 
-        <main className="mx-auto w-full max-w-[1400px] flex-1 p-4 md:p-8 print:p-0">{children}</main>
+        <main className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 p-4 md:p-8 print:p-0">{children}</main>
       </div>
 
       <Toaster position="bottom-right" richColors closeButton />

@@ -67,8 +67,16 @@
 
 /* ---------- Mobile bar ---------- */
 .gg-admin-top { background: var(--g-plum); color: var(--g-on-primary); }
-.gg-admin-top .gg-side-nav { display: flex; gap: 6px; overflow-x: auto; margin: 0; padding: 0 12px 12px; }
-.gg-admin-top .gg-side-nav a { width: auto; white-space: nowrap; padding: 7px 12px; }
+.gg-admin-top { min-width: 0; max-width: 100%; }
+.gg-admin-top .gg-side-nav {
+  display: flex; flex: none; gap: 6px; overflow-x: auto; overflow-y: hidden; margin: 0; padding: 0 16px 12px; min-width: 0; max-width: 100%;
+  scroll-snap-type: x proximity; scroll-padding-inline: 16px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  /* soft fade at both edges so it is clear the strip scrolls */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+}
+.gg-admin-top .gg-side-nav::-webkit-scrollbar { display: none; }
+.gg-admin-top .gg-side-nav a { flex: none; width: auto; min-height: 44px; white-space: nowrap; padding: 7px 14px; scroll-snap-align: center; }
 
 /* ---------- Dashboard ---------- */
 .gg-dash-hello { position: relative; overflow: hidden; border-radius: 28px; padding: 30px 32px; background: linear-gradient(140deg, var(--g-hello-a) 0%, var(--g-cream) 60%, var(--g-hello-c) 100%); }
