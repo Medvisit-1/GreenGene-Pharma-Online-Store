@@ -47,12 +47,12 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
           )}
         </div>
         {!awaiting && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex min-w-0 max-w-full flex-wrap gap-2">
         {paidToShip > 0 ? (
-          <form action={fulfillAllPaid}>
+          <form action={fulfillAllPaid} className="max-w-full">
             <ConfirmSubmit
               message={`Mark all ${paidToShip} paid order${paidToShip === 1 ? "" : "s"} as fulfilled? Each customer will get a "your order is on its way" email.`}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-brand-600 px-5 py-2 text-left text-sm font-semibold text-white hover:bg-brand-700"
             >
               <CheckCheck className="h-4 w-4" /> Mark all as fulfilled ({paidToShip})
             </ConfirmSubmit>
@@ -64,12 +64,12 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
         )}
         {paidToShip > 0 ? (
           <a href="/api/admin/bobgo-export">
-            <Button variant="outline">
+            <Button variant="outline" className="h-auto min-h-11 whitespace-normal py-2 text-left">
               <Download className="h-4 w-4" /> Export paid orders → Bob Go CSV ({paidToShip})
             </Button>
           </a>
         ) : (
-          <Button variant="outline" disabled>
+          <Button variant="outline" disabled className="h-auto min-h-11 whitespace-normal py-2 text-left">
             <Download className="h-4 w-4" /> Export paid orders → Bob Go CSV
           </Button>
         )}

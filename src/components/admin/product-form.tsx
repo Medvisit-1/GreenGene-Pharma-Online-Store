@@ -194,7 +194,7 @@ export function ProductForm({
         </div>
       </div>
 
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <Button type="submit" size="lg">{product ? "Save changes" : "Create product"}</Button>
         <Link href="/admin/products"><Button type="button" variant="outline" size="lg">Cancel</Button></Link>
       </div>

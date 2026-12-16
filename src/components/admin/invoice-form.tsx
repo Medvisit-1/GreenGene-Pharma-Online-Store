@@ -208,39 +208,43 @@ export function InvoiceForm({
       {/* Line items */}
       <div className="rounded-2xl border border-border bg-surface p-6">
         <h2 className="mb-4 font-bold">Items</h2>
-        <div className="hidden gap-3 px-1 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:grid sm:grid-cols-[1fr_80px_120px_120px_36px]">
+        <div className="hidden gap-3 px-1 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground lg:grid lg:grid-cols-[1fr_80px_120px_120px_36px]">
           <span>Description</span><span>Qty</span><span>Unit price (R)</span><span className="text-right">Amount</span><span />
         </div>
         <div className="space-y-3">
           {lines.map((l, i) => (
-            <div key={i} className="grid gap-2 sm:grid-cols-[1fr_80px_120px_120px_36px] sm:items-center">
+            <div key={i} className="grid grid-cols-2 gap-2 rounded-xl border border-border/60 p-3 lg:grid-cols-[1fr_80px_120px_120px_36px] lg:items-center lg:border-0 lg:p-0">
               <input
                 placeholder="Pick a product or type a custom item"
+                aria-label="Description"
                 list="invoice-products"
                 value={l.description}
                 onChange={(e) => onDescChange(i, e.target.value)}
-                className={input}
+                className={`${input} col-span-2 lg:col-span-1`}
               />
               <input
                 inputMode="numeric"
+                placeholder="Qty"
+                aria-label="Quantity"
                 value={l.quantity}
                 onChange={(e) => setLine(i, { quantity: e.target.value })}
                 className={input}
               />
               <input
                 inputMode="decimal"
-                placeholder="0.00"
+                placeholder="Unit price (R)"
+                aria-label="Unit price"
                 value={l.unitPrice}
                 onChange={(e) => setLine(i, { unitPrice: e.target.value })}
                 className={input}
               />
-              <div className="px-1 text-right text-sm font-medium tabular-nums">
+              <div className="px-1 text-left text-sm font-medium tabular-nums lg:text-right">
                 {formatPrice(lineTotal(l))}
               </div>
               <button
                 type="button"
                 onClick={() => removeLine(i)}
-                className="justify-self-end rounded-lg p-2 text-muted-foreground hover:bg-red-50 hover:text-red-600"
+                className="justify-self-end rounded-lg p-3 text-muted-foreground lg:p-2 hover:bg-red-50 hover:text-red-600"
                 title="Remove line"
               >
                 <Trash2 className="h-4 w-4" />

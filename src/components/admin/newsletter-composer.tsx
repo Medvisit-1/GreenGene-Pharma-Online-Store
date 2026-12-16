@@ -59,7 +59,7 @@ export function NewsletterComposer({ subscribers, defaultTestEmail }: { subscrib
       )}
 
       <div className="flex flex-wrap items-end gap-3 border-t border-border pt-4 sm:col-span-2">
-        <div className="min-w-56 flex-1">
+        <div className="min-w-[min(14rem,100%)] flex-1">
           <label className={label}>Send a test to</label>
           <input name="testEmail" type="email" value={f.testEmail} onChange={set("testEmail")} className={input} />
         </div>

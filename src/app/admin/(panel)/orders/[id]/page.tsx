@@ -44,16 +44,16 @@ export default async function AdminOrderDetail({
             <h2 className="mb-3 font-bold">Items</h2>
             <ul className="divide-y divide-border">
               {order.items.map((i) => (
-                <li key={i.id} className="flex items-center gap-3 py-3 text-sm">
+                <li key={i.id} className="flex items-center gap-2 py-3 text-sm sm:gap-3">
                   <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-white">
                     {i.image && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={i.image} alt="" className="h-full w-full object-contain" />
                     )}
                   </div>
-                  <span className="flex-1">{i.name}</span>
-                  <span className="text-muted-foreground">×{i.quantity}</span>
-                  <span className="w-20 text-right font-medium">{formatPrice(i.price * i.quantity)}</span>
+                  <span className="min-w-0 flex-1 break-words">{i.name}</span>
+                  <span className="shrink-0 text-muted-foreground">×{i.quantity}</span>
+                  <span className="w-20 shrink-0 text-right font-medium">{formatPrice(i.price * i.quantity)}</span>
                 </li>
               ))}
             </ul>

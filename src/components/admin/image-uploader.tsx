@@ -102,13 +102,13 @@ export function ImageUploader({ initial = [] }: { initial?: string[] }) {
                   Main
                 </span>
               )}
-              <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-black/55 p-1 opacity-0 transition-opacity group-hover:opacity-100">
+              <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-black/55 p-1 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                 {i !== 0 && (
                   <button
                     type="button"
                     onClick={() => makeMain(url)}
                     title="Set as main image"
-                    className="rounded p-1 text-white hover:text-accent"
+                    className="rounded p-2 text-white hover:text-accent md:p-1"
                   >
                     <Star className="h-3.5 w-3.5" />
                   </button>
@@ -117,7 +117,7 @@ export function ImageUploader({ initial = [] }: { initial?: string[] }) {
                   type="button"
                   onClick={() => remove(url)}
                   title="Remove"
-                  className="ml-auto rounded p-1 text-white hover:text-red-400"
+                  className="ml-auto rounded p-2 text-white hover:text-red-400 md:p-1"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -129,18 +129,18 @@ export function ImageUploader({ initial = [] }: { initial?: string[] }) {
 
       {/* Add by URL (optional) */}
       <div className="mt-3 flex items-center gap-2">
-        <LinkIcon className="h-4 w-4 text-muted-foreground" />
+        <LinkIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
         <input
           value={urlInput}
           onChange={(e) => setUrlInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addUrl(); } }}
           placeholder="…or paste an image URL"
-          className="flex-1 rounded-xl border border-border bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+          className="min-w-0 flex-1 rounded-xl border border-border bg-white px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
         />
         <button
           type="button"
           onClick={addUrl}
-          className="rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-muted"
+          className="shrink-0 rounded-xl border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted"
         >
           Add
         </button>

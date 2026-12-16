@@ -171,8 +171,8 @@ function Line({ icon: Icon, children }: { icon: React.ComponentType<{ className?
 
 function Mini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-surface px-4 py-3">
-      <div className="text-lg font-bold text-brand-800">{value}</div>
+    <div className="min-w-0 rounded-2xl border border-border bg-surface px-2 py-3 sm:px-4">
+      <div className="break-words text-base font-bold text-brand-800 sm:text-lg">{value}</div>
       <div className="text-[11px] text-muted-foreground">{label}</div>
     </div>
   );

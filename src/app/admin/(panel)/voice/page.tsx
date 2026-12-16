@@ -146,8 +146,8 @@ export default async function VoicePage() {
           <ul className="mt-4 divide-y divide-border">
             {reviews.map((r) => (
               <li key={r.id} className="py-2.5 text-sm">
-                <div className="flex items-center gap-2">
-                  <span className="text-[#a8761c]">{"★".repeat(r.rating)}<span className="text-black/15">{"★".repeat(5 - r.rating)}</span></span>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span className="text-[color:var(--gx-gold,#8a5d10)]">{"★".repeat(r.rating)}<span className="text-black/15">{"★".repeat(5 - r.rating)}</span></span>
                   <span className="font-medium">{r.author}</span>
                   <span className="text-muted-foreground">on {short(r.product.name)}</span>
                   {r.status === "pending" && <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">Waiting</span>}

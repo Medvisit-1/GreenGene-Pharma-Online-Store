@@ -161,7 +161,8 @@ export default async function QuotationView({
           </div>
         ) : null}
 
-        <table className="mt-6 w-full text-sm">
+        <div className="mt-6 overflow-x-auto">
+        <table className="w-full min-w-[34rem] text-sm">
           <thead>
             <tr className="border-b-2 border-border text-left text-xs uppercase tracking-wide text-muted-foreground">
               <th className="py-2">Product</th>
@@ -193,6 +194,7 @@ export default async function QuotationView({
             ))}
           </tbody>
         </table>
+        </div>
 
         <div className="mt-4 flex justify-end">
           <table className="w-full max-w-xs text-sm">

@@ -72,7 +72,7 @@ export async function WellnessAdmin({ settings, subscribers }: { settings: SiteS
               {DAYS.map((d, i) => (
                 <label key={d} className="cursor-pointer">
                   <input type="checkbox" name="days" value={i} defaultChecked={days.includes(i)} className="peer sr-only" />
-                  <span className="inline-block rounded-full border border-border bg-white px-3 py-1.5 text-xs font-semibold peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300">
+                  <span className="inline-block rounded-full border border-border bg-white px-3 py-1.5 text-xs font-semibold peer-checked:border-[color:var(--gx-acc,#16a34a)] peer-checked:bg-[color:var(--gx-acc,#16a34a)] peer-checked:text-[color:var(--gx-acc-ink,#fff)] peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300">
                     {d}
                   </span>
                 </label>

@@ -107,12 +107,12 @@ export function NewRangeEditor({
       </div>
 
       {available.length > 0 ? (
-        <label className="mt-4 flex items-center gap-2">
+        <label className="mt-4 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700"><Plus className="h-4 w-4" /> Add product</span>
           <select
             value=""
             onChange={(e) => { if (e.target.value) add(e.target.value); }}
-            className="min-w-56 rounded-xl border border-border bg-white px-3 py-2 text-sm"
+            className="min-w-0 max-w-full flex-1 rounded-xl border border-border bg-white px-3 py-2.5 text-sm sm:min-w-56 sm:flex-none"
           >
             <option value="">Choose a product…</option>
             {available.map((p) => (
