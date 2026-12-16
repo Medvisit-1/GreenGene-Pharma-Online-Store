@@ -6,7 +6,8 @@ import { useCart } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { shippingFor, FLAT_SHIPPING, FREE_SHIPPING_THRESHOLD } from "@/lib/constants";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+
 import { ProductImg } from "@/components/night/pic";
 
 export default function CartPage() {
@@ -16,6 +17,7 @@ export default function CartPage() {
   const setQuantity = useCart((s) => s.setQuantity);
   const removeItem = useCart((s) => s.removeItem);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the cart lives in the browser, so render it only after mount
     setMounted(true);
     fetch("/api/shipping").then((r) => r.json()).then(setShip).catch(() => {});
   }, []);

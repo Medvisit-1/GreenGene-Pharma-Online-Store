@@ -212,10 +212,12 @@
 
 /* ---------- light mode (header moon/sun toggle) ---------- */
 html[data-mode="light"] .gx {
-  --bg: #f7faf6; --ink: #10201a; --muted: #55685e; --dim: #7a8b82;
+  --bg: #f7faf6; --ink: #10201a; --muted: #55685e; --dim: #5c6e64; --gold: #8a5d10;
   --line: rgba(16,32,26,.09); --line2: rgba(16,32,26,.16);
   --glass: rgba(255,255,255,.7); --glass2: rgba(255,255,255,.95);
 }
+/* lime on a near-white ground is only ~2:1: use a deeper green for lime text in light mode */
+html[data-mode="light"] .gx :is(h1, h2, h3) em, html[data-mode="light"] .gx .hero-script { color: #3f6b0f; }
 html[data-mode="light"] .gg-theme:has(.gx) { background: #f7faf6 !important; color-scheme: light; }
 html[data-mode="light"] .gg-theme:has(.gx) .gg-header { background: rgba(247,250,246,.75) !important; border-bottom-color: rgba(16,32,26,.08); }
 html[data-mode="light"] .gg-theme:has(.gx) .gg-announce { background: rgba(16,32,26,.03) !important; color: #55685e !important; border-bottom-color: rgba(16,32,26,.08); }

@@ -45,9 +45,9 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search products…"
-            className="flex-1 bg-transparent text-lg outline-none placeholder:text-muted-foreground"
+            className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground sm:text-lg"
           />
-          <button type="button" onClick={onClose} aria-label="Close search" className="rounded-full p-2 hover:bg-muted">
+          <button type="button" onClick={onClose} aria-label="Close search" className="shrink-0 rounded-full p-3 hover:bg-muted">
             <X className="h-5 w-5" />
           </button>
         </form>
