@@ -5,8 +5,6 @@ import { getSettings } from "@/lib/settings";
 import { saveFrontShop } from "@/app/admin/actions";
 import { Button } from "@/components/ui/button";
 import { SingleImageField } from "@/components/admin/single-image";
-import { NewReleaseEditor } from "@/components/admin/new-release-editor";
-import { parseNewReleaseCards } from "@/lib/new-release";
 import { NewRangeEditor } from "@/components/admin/new-range-editor";
 import { parseNewRangeItems } from "@/lib/new-range";
 
@@ -57,13 +55,6 @@ export default async function AdminFrontShop({
     getSettings(),
     prisma.product.findMany({ where: { active: true }, select: { id: true, name: true, slug: true, price: true, compareAtPrice: true }, orderBy: { name: "asc" } }),
   ]);
-  const linkOptions = [
-    { label: "All products", value: "/products" },
-    { label: "Promotions", value: "/promotions" },
-    { label: "Home", value: "/" },
-    ...products.map((p) => ({ label: p.name, value: `/products/${p.slug}` })),
-  ];
-  const newReleaseCards = parseNewReleaseCards(s.newReleaseCards);
   const newRangeItems = parseNewRangeItems(s.newRangeItems);
   const on = (v: string) => v !== "0";
 
@@ -158,16 +149,6 @@ export default async function AdminFrontShop({
             The badge is for this homepage display only — it does not change the product&apos;s real price at checkout. Prices pre-fill from the product; adjust as needed.
           </p>
           <NewRangeEditor name="newRangeItems" initial={newRangeItems} products={products} />
-        </Step>
-
-        <Step n={6} title="New Release cards" note="A swipeable row of picture cards at the bottom of the homepage. To change a picture: remove it on the card, then upload a new one.">
-          <Toggle name="newReleaseEnabled" on={s.newReleaseEnabled === "1"}>Show on the homepage</Toggle>
-          <div className="my-4">
-            <label className={label}>Section heading</label>
-            <input name="newReleaseHeading" defaultValue={s.newReleaseHeading} className={input} />
-          </div>
-          <label className={label}>Cards</label>
-          <NewReleaseEditor name="newReleaseCards" initial={newReleaseCards} linkOptions={linkOptions} />
         </Step>
 
         <div className="sticky bottom-4 z-10 flex items-center gap-3 rounded-full bg-[color:var(--g-plum)] p-2 pl-6 text-sm text-[color:var(--g-on-primary)] shadow-xl">

@@ -47,11 +47,6 @@ export type SiteSettings = {
   promoCardButtonLabel: string;
   promoCardButtonLink: string;
 
-  // ---- "New Release" swipeable product cards ----
-  newReleaseEnabled: string; // "1" | "0"
-  newReleaseHeading: string;
-  newReleaseCards: string; // JSON array of { image, title, text, buttonLabel, buttonLink }
-
   // ---- "Meet our new range" swipeable product carousel (above best sellers) ----
   newRangeEnabled: string; // "1" | "0"
   newRangeHeading: string;
@@ -168,10 +163,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     "Browse our complete collection of premium, research-backed natural health products — all fully dosage-transparent.",
   promoCardButtonLabel: "Shop all products",
   promoCardButtonLink: "/products",
-
-  newReleaseEnabled: "0",
-  newReleaseHeading: "New Release",
-  newReleaseCards: "[]",
 
   newRangeEnabled: "0",
   newRangeHeading: "Meet our new range",

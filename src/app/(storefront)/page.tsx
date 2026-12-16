@@ -7,7 +7,6 @@ import { rewardHighlights, shortDiscount } from "@/lib/rewards";
 import { directions, firstImage, greeting, lastPaidOrder, nextRefill, productTitle, shortPrice } from "@/lib/home";
 import { formatPrice, reorderHref } from "@/lib/utils";
 import { getRatingMap } from "@/lib/reviews";
-import { parseNewReleaseCards } from "@/lib/new-release";
 import { parseNewRangeItems } from "@/lib/new-range";
 import { parseHeroCards, type HeroSlot } from "@/lib/hero-cards";
 import { MeetRangeScroller } from "@/components/meet-range-scroller";
@@ -117,7 +116,6 @@ export default async function HomePage() {
   });
   const defaultDays = Math.max(7, parseInt(s.refillDefaultDays, 10) || 30);
   const refill = order ? nextRefill(order, defaultDays) : null;
-  const newCards = s.newReleaseEnabled === "1" ? parseNewReleaseCards(s.newReleaseCards).slice(0, 3) : [];
 
   /* "Meet our new range" carousel — curated products with a display-only promo badge */
   const rangeItems =
@@ -386,40 +384,6 @@ export default async function HomePage() {
                   {popular[0] && firstImage(popular[0]) && <span className="refill-img"><ProductImg src={firstImage(popular[0])!} alt="" sizes="150px" /></span>}
                 </>
               )}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 9. NEW RELEASE (cards from Admin settings) */}
-      {newCards.length > 0 && (
-        <section className="sec amb-host" id="new">
-          <Amb kind="glow a5" dy={140} dx={60} />
-          <div className="wrap">
-            <header className="sec-head rv">
-              <p className="eyebrow">Just launched</p>
-              <h2>{(s.newReleaseHeading || "New Release").replace(/\s*\S+$/, "")} <em>{(s.newReleaseHeading || "New Release").split(/\s+/).pop()}</em></h2>
-            </header>
-            <div className="new-row">
-              {newCards.map((c, i) => {
-                /* the combo card shows the two real bottles instead of the old flat promo graphic */
-                const isCombo = /combo/i.test(`${c.title} ${c.buttonLink}`) && comboPair.length === 2;
-                const imgs = isCombo ? (comboPair.map((p) => firstImage(p)).filter(Boolean) as string[]) : c.image ? [c.image] : [];
-                return (
-                  <article key={i} className="new rv">
-                    <div className="new-copy">
-                      {c.title && <h3>{c.title}</h3>}
-                      {c.text && <p>{c.text}</p>}
-                      {c.buttonLink && <Link className="btn new-btn" href={c.buttonLink}>{c.buttonLabel || "Get it Now!"}</Link>}
-                    </div>
-                    {imgs.length > 0 && (
-                      <span className={`new-img${imgs.length > 1 ? " duo" : ""}`}>
-                        {imgs.map((src, n) => <ProductImg key={n} src={src} alt={n === 0 ? c.title : ""} sizes="(max-width: 900px) 60vw, 300px" />)}
-                      </span>
-                    )}
-                  </article>
-                );
-              })}
             </div>
           </div>
         </section>

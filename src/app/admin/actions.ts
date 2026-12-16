@@ -7,7 +7,6 @@ import { slugify } from "@/lib/utils";
 import { updateSettings, getSettings } from "@/lib/settings";
 import { importantNote } from "@/lib/label-statements";
 import { saveProductNoteOverride, clearProductNoteOverride } from "@/lib/product-notes";
-import { parseNewReleaseCards } from "@/lib/new-release";
 import { parseNewRangeItems } from "@/lib/new-range";
 import { HERO_SLOTS, cleanUrl, type HeroCards } from "@/lib/hero-cards";
 import { THEME_PRESETS, resolveAdminTheme, resolveTheme } from "@/lib/themes";
@@ -354,9 +353,6 @@ export async function saveFrontShop(formData: FormData) {
     homeShowPopular: on("homeShowPopular"),
     homePopularHeading: g("homePopularHeading").slice(0, 60),
     homeRewardsPhoto: g("homeRewardsPhoto"),
-    newReleaseEnabled: on("newReleaseEnabled"),
-    newReleaseHeading: g("newReleaseHeading"),
-    newReleaseCards: JSON.stringify(parseNewReleaseCards(g("newReleaseCards"))),
     newRangeEnabled: on("newRangeEnabled"),
     newRangeHeading: g("newRangeHeading").slice(0, 60),
     newRangeItems: JSON.stringify(parseNewRangeItems(g("newRangeItems"))),
