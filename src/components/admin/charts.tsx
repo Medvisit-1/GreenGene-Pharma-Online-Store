@@ -102,9 +102,9 @@ export function ColumnChart({
           </ul>
         </div>
       </div>
-      <div className="ml-14 mt-1.5 flex gap-[2px] text-[11px] text-muted-foreground">
+      <div className="ml-14 mt-1.5 flex gap-[2px] overflow-hidden text-[11px] text-muted-foreground">
         {points.map((p, i) => (
-          <span key={p.key} className="min-w-0 flex-1 overflow-visible whitespace-nowrap text-center">
+          <span key={p.key} className={cn("min-w-0 flex-1 overflow-visible whitespace-nowrap text-center last:text-right", i % (nth * 2) !== 0 && "max-sm:invisible")}>
             {i % nth === 0 ? p.label : ""}
           </span>
         ))}
@@ -164,7 +164,7 @@ export function StackedColumns({
         </div>
       </div>
       <div className="ml-10 mt-1.5 flex gap-1 text-[11px] text-muted-foreground">
-        {points.map((p) => <span key={p.key} className="flex-1 text-center">{p.label}</span>)}
+        {points.map((p) => <span key={p.key} className="min-w-0 flex-1 overflow-visible whitespace-nowrap text-center max-sm:[&:nth-child(even)]:invisible">{p.label}</span>)}
       </div>
     </figure>
   );
@@ -302,7 +302,7 @@ export function WhenTable({ grid, days }: { grid: number[][]; days: string[] }) 
   const shade = (v: number) => {
     if (!v) return { background: "rgba(0,0,0,.03)", color: "var(--g-muted, #7c6870)" };
     const s = Math.min(RAMP.length - 1, Math.max(1, Math.round((v / max) * (RAMP.length - 1))));
-    return { background: RAMP[s], color: s >= 4 ? "#fff" : "var(--g-ink, #2d1724)" };
+    return { background: RAMP[s], color: s === RAMP.length - 1 ? "var(--gx-bg, #fff)" : s >= 4 ? "var(--gx-acc-ink, #fff)" : "var(--g-ink, #2d1724)" };
   };
   return (
     <div className="overflow-x-auto">

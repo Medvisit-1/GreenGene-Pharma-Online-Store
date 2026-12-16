@@ -27,9 +27,9 @@ export function OrderRow({ order }: { order: OrderRowData }) {
 
   return (
     <tr onClick={go} className="cursor-pointer hover:bg-brand-50/40">
-      <td className="px-4 py-3 font-semibold text-brand-700">{order.orderNumber}</td>
+      <td className="whitespace-nowrap px-4 py-3 font-semibold text-brand-700">{order.orderNumber}</td>
       <td className="px-4 py-3 text-muted-foreground">{order.email}</td>
-      <td className="px-4 py-3 text-muted-foreground">
+      <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
         {order.createdLabel}
       </td>
       <td className="px-4 py-3">{order.itemCount}</td>

@@ -85,9 +85,9 @@ export function RevenueChart({ months }: { months: Month[] }) {
         </div>
       </div>
       {/* X axis */}
-      <div className="ml-14 mt-1.5 flex text-[11px] text-muted-foreground">
+      <div className="ml-14 mt-1.5 flex overflow-hidden text-[11px] text-muted-foreground">
         {months.map((m) => (
-          <span key={m.key} className="flex-1 text-center">{m.label}</span>
+          <span key={m.key} className="min-w-0 flex-1 overflow-visible whitespace-nowrap text-center max-sm:[&:nth-child(even)]:invisible">{m.label}</span>
         ))}
       </div>
       <details className="mt-3 text-sm">

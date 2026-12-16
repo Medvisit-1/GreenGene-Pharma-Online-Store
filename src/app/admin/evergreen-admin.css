@@ -12,8 +12,8 @@
   --gx-card: #ffffff; --gx-card2: #eef3ee; --gx-line: rgba(16, 32, 26, .1); --gx-line2: rgba(16, 32, 26, .18);
   --gx-glass: rgba(255, 255, 255, .8); --gx-glass2: rgba(16, 32, 26, .04);
   --gx-acc-rgb: 140, 198, 63; --gx-acc: rgb(var(--gx-acc-rgb));
-  --gx-acc-text: color-mix(in srgb, rgb(var(--gx-acc-rgb)) 55%, #10201a);
-  --gx-acc-ink: #06100b; --gx-gold: #a8761c;
+  --gx-acc-text: color-mix(in srgb, rgb(var(--gx-acc-rgb)) 42%, #10201a);
+  --gx-acc-ink: #06100b; --gx-gold: #8a5d10;
   --gx-side: #0b1510; --gx-side-ink: #eaf4ee; --gx-side-muted: #8aa196;
   color-scheme: light;
 }
@@ -205,3 +205,21 @@ html:not([data-mode="light"]) .gg-admin.gx-admin :is(.bg-emerald-50, .bg-emerald
 }
 .gg-admin.gx-admin .gg-hero-panel li { background: var(--gx-glass2); border: 1px solid var(--gx-line); }
 .gg-admin.gx-admin .gg-hero-panel li p:first-child { color: var(--gx-ink); }
+
+/* ---------- Layout safety (phones) ---------- */
+/* Grid children default to min-width:auto and stretch the page when they hold a chart, table or long name */
+.gg-admin.gx-admin main .grid > * { min-width: 0; }
+/* A scroll wrapper must also contain absolutely positioned bits (sr-only labels) of the table inside it,
+   otherwise they sit outside the wrapper and widen the whole page */
+.gg-admin.gx-admin main .overflow-x-auto { position: relative; max-width: 100%; }
+.gg-admin.gx-admin main :is(h1, h2, h3) { overflow-wrap: anywhere; }
+.gg-admin.gx-admin main :is(select, input:not([type="checkbox"]):not([type="radio"]), textarea) { max-width: 100%; }
+@media (max-width: 767px) {
+  .gg-admin.gx-admin main h1 { font-size: 2rem; line-height: 1.1; }
+  /* Finger-sized action buttons and pill links (the small icon-only ones were 28-32px) */
+  .gg-admin.gx-admin main :is(button, a.rounded-full, a.rounded-xl, a.rounded-lg):not([role="switch"]):not([role="tooltip"]) { min-height: 40px; min-width: 40px; }
+  .gg-admin.gx-admin main td button, .gg-admin.gx-admin main li button.inline-flex { min-height: 40px; }
+}
+
+/* The gold "accent" chip/button sits on a light gold fill in both modes: its label must be dark, not the light brand-900 tint */
+.gg-admin.gx-admin :is(.bg-accent, .bg-accent\/80) { color: #1a1204; }
