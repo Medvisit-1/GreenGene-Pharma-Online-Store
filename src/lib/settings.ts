@@ -57,6 +57,9 @@ export type SiteSettings = {
   newRangeHeading: string;
   newRangeItems: string; // JSON array of { productId, promo, was } (promo/was in cents; display-only)
 
+  // ---- Homepage hero cards (left / centre / right product choice) ----
+  heroCards: string; // JSON { left?, centre?, right? } of { productId, title?, image?, link? }; "" = built-in choice
+
   // ---- Appearance: storefront colour theme ----
   themePreset: string; // a THEME_PRESETS id, or "custom"
   themeCustom: string; // JSON ThemeColors when themePreset is "custom"
@@ -173,6 +176,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   newRangeEnabled: "0",
   newRangeHeading: "Meet our new range",
   newRangeItems: "[]",
+
+  heroCards: "",
 
   marqueeEnabled: "0",
   marqueeText: "🎉 Free shipping on orders over R1000 · Use code WELCOME10 for 10% off your first order",

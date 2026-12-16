@@ -9,6 +9,7 @@ import { importantNote } from "@/lib/label-statements";
 import { saveProductNoteOverride, clearProductNoteOverride } from "@/lib/product-notes";
 import { parseNewReleaseCards } from "@/lib/new-release";
 import { parseNewRangeItems } from "@/lib/new-range";
+import { HERO_SLOTS, cleanUrl, type HeroCards } from "@/lib/hero-cards";
 import { THEME_PRESETS, resolveAdminTheme, resolveTheme } from "@/lib/themes";
 import { GATEWAYS, saveGatewayStates } from "@/lib/payments";
 import {
@@ -365,6 +366,51 @@ export async function saveFrontShop(formData: FormData) {
   });
   revalidatePath("/", "layout");
   redirect("/admin/front-shop?saved=1");
+}
+
+/* ---------------- Homepage hero cards ---------------- */
+
+const heroError = (msg: string): never => redirect(`/admin/hero?error=${encodeURIComponent(msg)}`);
+
+export async function saveHeroCards(formData: FormData) {
+  await requireAdmin();
+  let raw: Record<string, Record<string, unknown> | null | undefined> = {};
+  try {
+    const parsed = JSON.parse(String(formData.get("heroCards") ?? "{}"));
+    if (parsed && typeof parsed === "object") raw = parsed;
+  } catch {
+    heroError("Could not read the form. Please try again.");
+  }
+  const names: Record<string, string> = { left: "Left card", centre: "Centre card", right: "Right card" };
+  const out: HeroCards = {};
+  const used = new Set<string>();
+  for (const k of HERO_SLOTS) {
+    const r = raw[k];
+    const productId = String(r?.productId ?? "").trim();
+    if (!r || !productId) continue; // not set: keeps the built-in choice
+    const product = await prisma.product.findFirst({ where: { id: productId, active: true }, select: { id: true } });
+    if (!product) heroError(`${names[k]}: that product does not exist or is hidden. Pick another one.`);
+    if (used.has(productId)) heroError(`${names[k]}: this product is already used on another card. Pick a different one.`);
+    used.add(productId);
+    const title = String(r.title ?? "").trim().slice(0, 60);
+    const image = String(r.image ?? "").trim();
+    const link = String(r.link ?? "").trim();
+    if (image && !cleanUrl(image)) heroError(`${names[k]}: the image must be an upload or a web address starting with https://`);
+    if (link && !cleanUrl(link)) heroError(`${names[k]}: the link must start with / (for example /products/zenax) or https://`);
+    out[k] = { productId, ...(title && { title }), ...(image && { image: cleanUrl(image) }), ...(link && { link: cleanUrl(link) }) };
+  }
+  await updateSettings({ heroCards: Object.keys(out).length ? JSON.stringify(out) : "" });
+  revalidatePath("/");
+  revalidatePath("/admin/hero");
+  redirect("/admin/hero?saved=1");
+}
+
+export async function resetHeroCards() {
+  await requireAdmin();
+  await updateSettings({ heroCards: "" });
+  revalidatePath("/");
+  revalidatePath("/admin/hero");
+  redirect("/admin/hero?reset=1");
 }
 
 export async function saveAppearance(formData: FormData) {

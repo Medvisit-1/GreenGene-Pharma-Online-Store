@@ -77,7 +77,10 @@ export default async function AdminFrontShop({
             choose what shows and what it says.
           </p>
         </div>
-        <Link href="/" target="_blank" className="gg-quick"><ExternalLink className="h-4 w-4" /> View homepage</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/admin/hero" className="gg-quick">Change hero bottles</Link>
+          <Link href="/" target="_blank" className="gg-quick"><ExternalLink className="h-4 w-4" /> View homepage</Link>
+        </div>
       </div>
 
       {saved && (

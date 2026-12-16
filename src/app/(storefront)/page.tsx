@@ -9,6 +9,7 @@ import { formatPrice, reorderHref } from "@/lib/utils";
 import { getRatingMap } from "@/lib/reviews";
 import { parseNewReleaseCards } from "@/lib/new-release";
 import { parseNewRangeItems } from "@/lib/new-range";
+import { parseHeroCards, type HeroSlot } from "@/lib/hero-cards";
 import { MeetRangeScroller } from "@/components/meet-range-scroller";
 import { ProductImg } from "@/components/night/pic";
 import { WishlistButton } from "@/components/wishlist-button";
@@ -56,10 +57,21 @@ export default async function HomePage() {
   const singles = products.filter((p) => !p.isCombo);
   const popular = singles.slice(0, 4);
 
-  /* hero: Estrogene in the centre (3D), the combo and GlowGene either side */
-  const centre = P.estrogene ?? singles[0];
-  const left = P.combo ?? singles.find((p) => p !== centre);
-  const right = P.glow && P.glow !== centre ? P.glow : singles.find((p) => p !== centre && p !== left);
+  /* hero: Estrogene in the centre (3D), the combo and GlowGene either side.
+     Admin (Homepage → Hero bottles) can pick other products; a chosen product that is hidden or
+     deleted is simply not in `products`, so that card falls back to the built-in choice. */
+  const hc = parseHeroCards(s.heroCards);
+  const chosen = (k: "left" | "centre" | "right") => {
+    const sl = hc[k];
+    const p = sl && products.find((x) => x.id === sl.productId);
+    return p ? { p, sl } : null;
+  };
+  const cc = chosen("centre"), lc = chosen("left"), rc = chosen("right");
+  const centre = cc?.p ?? P.estrogene ?? singles[0];
+  const left = lc?.p ?? P.combo ?? singles.find((p) => p !== centre);
+  const right = rc?.p ?? (P.glow && P.glow !== centre ? P.glow : singles.find((p) => p !== centre && p !== left));
+  const ov = (c: typeof cc): Partial<HeroSlot> => c?.sl ?? {};
+  const lo = ov(lc), ro = ov(rc), co = ov(cc);
 
   /* quiz: live names, prices, stock and the product's own short description */
   const qp = (p?: Product): QuizProduct | undefined => p && {
@@ -157,31 +169,33 @@ export default async function HomePage() {
               <svg className="leaf l4" data-depth="1.1" viewBox="0 0 60 100" aria-hidden="true">{LEAF}</svg>
               <svg className="leaf l5" data-depth="0.4" viewBox="0 0 60 100" aria-hidden="true">{LEAF}</svg>
               {left && (
-                <Link className="pcard side left" href={href(left)}>
-                  <span className={`pcard-img${left === P.combo && comboPair.length === 2 ? " duo" : ""}`}>
-                    {(left === P.combo && comboPair.length === 2 ? comboPair : [left]).map((p) => firstImage(p) && <ProductImg key={p.id} src={firstImage(p)!} alt="" sizes="160px" />)}
+                <Link className="pcard side left" href={lo.link ?? href(left)}>
+                  <span className={`pcard-img${!lo.image && left === P.combo && comboPair.length === 2 ? " duo" : ""}`}>
+                    {lo.image
+                      ? <ProductImg src={lo.image} alt="" sizes="160px" />
+                      : (left === P.combo && comboPair.length === 2 ? comboPair : [left]).map((p) => firstImage(p) && <ProductImg key={p.id} src={firstImage(p)!} alt="" sizes="160px" />)}
                   </span>
-                  <span className="pcard-name">{productTitle(left.name).name}</span>
+                  <span className="pcard-name">{lo.title ?? productTitle(left.name).name}</span>
                   <span className="pcard-price">{formatPrice(left.price)}</span>
                 </Link>
               )}
               {right && (
-                <Link className="pcard side right" href={href(right)}>
-                  <span className="pcard-img">{firstImage(right) && <ProductImg src={firstImage(right)!} alt="" sizes="160px" />}</span>
-                  <span className="pcard-name">{productTitle(right.name).name}</span>
+                <Link className="pcard side right" href={ro.link ?? href(right)}>
+                  <span className="pcard-img">{(ro.image ?? firstImage(right)) && <ProductImg src={(ro.image ?? firstImage(right))!} alt="" sizes="160px" />}</span>
+                  <span className="pcard-name">{ro.title ?? productTitle(right.name).name}</span>
                   <span className="pcard-price">{formatPrice(right.price)}</span>
                 </Link>
               )}
-              <Link className="pcard centre" href={href(centre)}
-                aria-label={`${productTitle(centre.name).name}, ${formatPrice(centre.price)}${onSale(centre) ? `, was ${formatPrice(centre.compareAtPrice!)}` : ""}. View product`}>
-                <span className="bottle-host" id={centre === P.estrogene ? "bottleHost" : undefined}>
-                  {centre === P.estrogene ? (
+              <Link className="pcard centre" href={co.link ?? href(centre)}
+                aria-label={`${co.title ?? productTitle(centre.name).name}, ${formatPrice(centre.price)}${onSale(centre) ? `, was ${formatPrice(centre.compareAtPrice!)}` : ""}. View product`}>
+                <span className="bottle-host" id={centre === P.estrogene && !co.image ? "bottleHost" : undefined}>
+                  {centre === P.estrogene && !co.image ? (
                     // eslint-disable-next-line @next/next/no-img-element -- real pack shot, shown first and kept whenever WebGL is not available
                     <img id="bottleStill" src="/hero/estrogene-front.webp" width={743} height={1391} alt={`${productTitle(centre.name).name} bottle`} fetchPriority="high" />
-                  ) : firstImage(centre) && <ProductImg src={firstImage(centre)!} alt="" sizes="272px" eager />}
+                  ) : (co.image ?? firstImage(centre)) && <ProductImg src={(co.image ?? firstImage(centre))!} alt="" sizes="272px" eager />}
                 </span>
                 <span className="pcard-meta">
-                  <span className="pcard-name">{productTitle(centre.name).name}</span>
+                  <span className="pcard-name">{co.title ?? productTitle(centre.name).name}</span>
                   <span className="pcard-price">{formatPrice(centre.price)}{onSale(centre) && <s>{formatPrice(centre.compareAtPrice!)}</s>}</span>
                   <span className="pcard-cta">{centre.stock > 0 ? "View product" : "Sold out · notify me"}</span>
                 </span>

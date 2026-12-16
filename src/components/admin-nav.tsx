@@ -22,6 +22,7 @@ import {
   TrendingUp,
   MessagesSquare,
   Palette,
+  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -67,6 +68,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     title: "Store",
     items: [
       { href: "/admin/front-shop", label: "Homepage", icon: LayoutTemplate },
+      { href: "/admin/hero", label: "Hero bottles", icon: Sparkles },
       { href: "/admin/appearance", label: "Appearance", icon: Palette },
       { href: "/admin/payments", label: "Payment gateways", icon: CreditCard },
       { href: "/admin/settings", label: "Settings", icon: Settings },
